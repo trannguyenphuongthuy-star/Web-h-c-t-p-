@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Phát Âm - Học Tập</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top">
+        <a href="index.html" class="logo">
+            <span class="book-logo">📘</span>
+            <span id="logoText">Học Tập</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" id="menu-home">Trang Chủ</a></li>
+                <li><a href="learning.html" id="menu-learning">Trung Tâm Học Tập</a></li>
+                <li><a href="signlanguage.html" id="menu-sign">Phòng luyện phát âm</a></li>
+                <li><a href="games.html" id="menu-games" class="active">Trò Chơi</a></li>
+                <li><a href="progress.html" id="menu-progress">Tiến Độ</a></li>
+                <li><a href="resources.html" id="menu-resource">Tài Nguyên</a></li>
+            </ul>
+        </nav>
+
+        <div class="language-switch">
+            <button type="button" id="viBtn" class="active" onclick="changeLanguage('vi')">Việt</button>
+            <button type="button" id="enBtn" onclick="changeLanguage('en')">Eng</button>
+        </div>
+    </div>
+</header>
+
+<section class="quiz-hero">
+    <div class="hero-top-row">
+        <a href="games.html" class="back-btn" id="backGamesBtn">← Quay lại Trò Chơi</a>
+        <div class="score-pill">
+            <span>⭐ Tổng điểm:</span>
+            <strong id="totalGameScore">0</strong>
+        </div>
+    </div>
+    <h1 id="quizMainTitle">📝 Trắc Nghiệm Phát Âm</h1>
+    <p id="quizMainSub">Hoàn thành từng Level để mở khóa chặng tiếp theo. Mỗi câu đúng +10 điểm, sai không bị trừ điểm!</p>
+</section>
+
+<main class="quiz-container">
+    <!-- THANH CHỌN 3 LEVEL -->
+    <div class="level-tabs" id="levelTabs">
+        <button type="button" class="level-tab active" data-level="1" id="tabLevel1">
+            <span class="tab-badge">Level 1</span>
+            <span class="tab-name">Nhận biết chữ, dấu & từ</span>
+        </button>
+        <button type="button" class="level-tab locked" data-level="2" id="tabLevel2" disabled>
+            <span class="tab-badge">🔒 Level 2</span>
+            <span class="tab-name">Nghe đánh vần & điền chữ</span>
+        </button>
+        <button type="button" class="level-tab locked" data-level="3" id="tabLevel3" disabled>
+            <span class="tab-badge">🔒 Level 3</span>
+            <span class="tab-name">Phân biệt dấu & âm cuối</span>
+        </button>
+    </div>
+
+    <!-- KHUNG CHƠI CÂU HỎI -->
+    <section class="quiz-card" id="quizStageCard">
+        <div class="quiz-meta">
+            <span class="q-counter" id="questionCounter">Câu 1 / 6</span>
+            <span class="q-level-tag" id="currentLevelLabel">Level 1: Nhận biết chữ cái, dấu thanh & từ vựng</span>
+        </div>
+
+        <div class="question-box">
+            <div class="q-visual" id="questionVisual">🔊</div>
+            <h2 class="q-prompt" id="questionPrompt">Nghe âm thanh và chọn đáp án đúng</h2>
+            <button type="button" class="btn-listen-q" id="btnPlayQuestionAudio">
+                🔊 Nghe lại âm thanh
+            </button>
+        </div>
+
+        <!-- KHU VỰC ĐIỀN CHỮ CÁI CÒN THIẾU (DÙNG CHO LEVEL 2) -->
+        <div class="fill-blank-box" id="fillBlankBox" style="display: none;">
+            <div class="word-slots" id="wordSlots"></div>
+            <div class="letter-choices" id="letterChoices"></div>
+            <p class="fill-status" id="fillStatusText">Hãy chọn chữ cái còn thiếu để tạo thành từ có nghĩa nhé!</p>
+            <div class="fill-submit-wrap" id="fillSubmitWrap" style="margin-top: 14px;">
+                <button type="button" class="btn-submit-answer" id="btnSubmitFillAnswer" disabled>
+                    ✓ Trả lời
+                </button>
+            </div>
+        </div>
+
+        <!-- CÁC LỰA CHỌN ĐÁP ÁN TRẮC NGHIỆM -->
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <!-- PHẢN HỒI ĐÚNG / SAI -->
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <div class="quiz-footer-actions">
+            <span class="level-score-note" id="levelScoreNote">Điểm level này: 0 / 60</span>
+            <button type="button" class="btn-next-q" id="btnNextQuestion" disabled>
+                Câu tiếp theo →
+            </button>
+        </div>
+    </section>
+
+    <!-- TỔNG KẾT KHI HOÀN THÀNH 1 LEVEL -->
+    <section class="level-summary-card" id="levelSummaryCard" style="display: none;">
+        <div class="summary-icon" id="summaryIcon">🎉</div>
+        <h2 id="summaryTitle">Hoàn thành Level 1!</h2>
+        <p id="summaryDesc">Bé đã trả lời xong 6 câu hỏi của chặng này.</p>
+        <div class="summary-stats">
+            <div class="stat-box">
+                <strong id="summaryCorrect">0 / 6</strong>
+                <span>Câu đúng</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryPoints">+0đ</strong>
+                <span>Điểm kiếm được</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryTotalScore">0đ</strong>
+                <span>Tổng điểm</span>
+            </div>
+        </div>
+        <div class="summary-btns">
+            <button type="button" class="btn-secondary-action" id="btnReplayLevel">🔄 Chơi lại Level này</button>
+            <button type="button" class="btn-primary-action" id="btnGoNextLevel">Mở khóa Level tiếp theo →</button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Học Tập | Learning Website</p>
+</footer>
+
+<script type="module" src="streak.js"></script>
+<script type="module" src="quiz.js"></script>
+</body>
+</html>

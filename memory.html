@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Ghi Nhớ - Học Tập</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top">
+        <a href="index.html" class="logo">
+            <span class="book-logo">📘</span>
+            <span id="logoText">Học Tập</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" id="menu-home">Trang Chủ</a></li>
+                <li><a href="learning.html" id="menu-learning">Trung Tâm Học Tập</a></li>
+                <li><a href="signlanguage.html" id="menu-sign">Phòng luyện phát âm</a></li>
+                <li><a href="games.html" id="menu-games" class="active">Trò Chơi</a></li>
+                <li><a href="progress.html" id="menu-progress">Tiến Độ</a></li>
+                <li><a href="resources.html" id="menu-resource">Tài Nguyên</a></li>
+            </ul>
+        </nav>
+
+        <div class="language-switch">
+            <button type="button" id="viBtn" class="active" onclick="changeLanguage('vi')">Việt</button>
+            <button type="button" id="enBtn" onclick="changeLanguage('en')">Eng</button>
+        </div>
+    </div>
+</header>
+
+<section class="memory-hero">
+    <div class="hero-top-row">
+        <a href="games.html" class="back-btn" id="backGamesBtn">← Quay lại Trò Chơi</a>
+        <div class="score-pill">
+            <span>⭐ Tổng điểm:</span>
+            <strong id="totalGameScore">0</strong>
+        </div>
+    </div>
+    <h1 id="memoryMainTitle">🧠 Trò Chơi Ghi Nhớ (Lật Thẻ)</h1>
+    <p id="memoryMainSub">Mỗi lượt 20 thẻ (10 cặp) chọn ngẫu nhiên từ ngân hàng 40 thẻ. Ghép đúng +10 điểm, sai không bị trừ điểm!</p>
+</section>
+
+<main class="memory-container">
+    <div class="memory-toolbar">
+        <div class="stats-group">
+            <div class="stat-chip">
+                <span id="labelMatchedPairs">Cặp đã ghép:</span>
+                <strong id="matchedPairsCount">0 / 10</strong>
+            </div>
+            <div class="stat-chip">
+                <span id="labelRoundScore">Điểm ván này:</span>
+                <strong id="roundScoreValue">+0đ</strong>
+            </div>
+            <div class="stat-chip">
+                <span id="labelMoves">Lượt lật:</span>
+                <strong id="movesCount">0</strong>
+            </div>
+        </div>
+
+        <button type="button" class="btn-new-deck" id="btnNewDeck">
+            🔀 Đổi bộ 20 thẻ mới
+        </button>
+    </div>
+
+    <div class="feedback-banner" id="memoryFeedback">Hãy lật 2 thẻ để ghép chữ cái với âm thanh đọc chuẩn hoặc hình ảnh với từ ngữ nhé!</div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <section class="memory-summary-card" id="memorySummaryCard" style="display: none;">
+        <div class="summary-icon">🏆</div>
+        <h2 id="summaryTitle">Hoàn thành ván Ghi Nhớ!</h2>
+        <p id="summaryDesc">Bé đã ghép thành công cả 10 cặp (20 thẻ) của lượt này.</p>
+        <div class="summary-stats">
+            <div class="stat-box">
+                <strong id="summaryRoundScore">+100đ</strong>
+                <span>Điểm ván này</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryMoves">0</strong>
+                <span>Tổng lượt lật</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryTotalScore">0đ</strong>
+                <span>Tổng điểm</span>
+            </div>
+        </div>
+        <button type="button" class="btn-play-again" id="btnPlayAgain">🔄 Chơi ván 20 thẻ mới</button>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Học Tập | Learning Website</p>
+</footer>
+
+<script src="streak.js"></script>
+<script type="module" src="memory.js"></script>
+</body>
+</html>

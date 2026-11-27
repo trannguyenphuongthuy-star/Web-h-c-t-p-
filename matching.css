@@ -1,0 +1,743 @@
+/*==================================================
+                    RESET RIÊNG
+==================================================*/
+
+.matching-hero,
+.level-section,
+.game-info,
+.game-container,
+.game-message,
+.bottom-buttons,
+.result-box {
+    font-family: "Lexend", sans-serif;
+}
+
+
+/*==================================================
+                    GAME HERO
+==================================================*/
+
+.matching-hero {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+.matching-icon {
+    font-size: 58px;
+    margin-bottom: 10px;
+}
+
+.matching-hero h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    color: #1769aa;
+}
+
+.matching-hero p {
+    margin-top: 10px;
+    font-size: 17px;
+    color: #64748b;
+}
+
+
+/*==================================================
+                    LEVEL MENU
+==================================================*/
+
+.level-section {
+    width: min(1000px, 92%);
+    margin: 10px auto 25px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.level-btn {
+    border: none;
+    border-radius: 18px;
+
+    padding: 17px 15px;
+
+    background: white;
+    color: #1769aa;
+
+    font-family: "Lexend", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.12);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+.level-btn:hover:not(.locked) {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 25px rgba(37, 99, 235, 0.18);
+}
+
+.level-btn.active {
+    background: #2196f3;
+    color: white;
+}
+
+.level-btn.locked {
+    background: #e8edf3;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.level-btn small {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/*==================================================
+                    GAME INFORMATION
+==================================================*/
+
+.game-info {
+    width: min(1000px, 92%);
+    margin: 0 auto 30px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 15px 18px;
+
+    box-shadow:
+        0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.info-icon {
+    font-size: 28px;
+}
+
+.info-box span {
+    display: block;
+
+    font-size: 13px;
+    color: #64748b;
+}
+
+.info-box strong {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 22px;
+    color: #1769aa;
+}
+
+
+/*==================================================
+                    GAME CONTAINER
+==================================================*/
+
+.game-container {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+
+/*==================================================
+                    GAME COLUMN
+==================================================*/
+
+.game-column {
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 7px 25px rgba(15, 23, 42, 0.08);
+}
+
+.column-title {
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+.column-title > span {
+    font-size: 28px;
+}
+
+.column-title h2 {
+    margin: 5px 0 3px;
+
+    color: #1769aa;
+
+    font-size: 23px;
+}
+
+.column-title p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/*==================================================
+                    CARDS GRID
+==================================================*/
+
+.cards-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 13px;
+}
+
+
+/*==================================================
+                    MATCH CARD
+==================================================*/
+
+.match-card {
+    min-height: 105px;
+
+    border-radius: 17px;
+
+    border: 2px solid #dbeafe;
+
+    background: #f8fbff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 12px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        transform 0.18s,
+        border-color 0.18s,
+        background 0.18s,
+        box-shadow 0.18s;
+}
+
+.match-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.12);
+}
+
+.match-card.selected {
+    border-color: #2196f3;
+
+    background: #dbeafe;
+
+    box-shadow:
+        0 0 0 3px rgba(33, 150, 243, 0.12);
+}
+
+.match-card.matched,
+.match-card.correct {
+    background: #dcfce7;
+
+    border-color: #4ade80;
+
+    cursor: default;
+
+    transform: none;
+}
+
+.match-card.wrong {
+    background: #fff7ed;
+
+    border-color: #fb923c;
+
+    animation: wrongShake 0.35s ease;
+}
+
+
+/*==================================================
+                    IMAGE
+==================================================*/
+
+.card-image {
+    font-size: 47px;
+
+    line-height: 1;
+}
+
+.card-word {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #1e3a8a;
+}
+
+
+/*==================================================
+                    SHAPES
+==================================================*/
+
+.shape {
+    width: 55px;
+    height: 55px;
+
+    display: block;
+}
+
+
+/* Hình tròn */
+
+.shape.circle {
+    border-radius: 50%;
+
+    background: #60a5fa;
+}
+
+
+/* Hình vuông */
+
+.shape.square {
+    background: #60a5fa;
+}
+
+
+/* Hình tam giác */
+
+.shape.triangle {
+    width: 0;
+    height: 0;
+
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 58px solid #60a5fa;
+}
+
+
+/* Hình chữ nhật */
+
+.shape.rectangle {
+    width: 70px;
+    height: 45px;
+
+    background: #60a5fa;
+}
+
+
+/* Hình cầu */
+
+.shape.sphere {
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #dbeafe 0%,
+            #60a5fa 35%,
+            #2563eb 100%
+        );
+}
+
+
+/* Hình lập phương */
+
+.shape.cube {
+    width: 55px;
+    height: 55px;
+
+    background: #60a5fa;
+
+    transform:
+        rotate(30deg)
+        skewY(-10deg);
+}
+
+
+/* Hình trụ */
+
+.shape.cylinder {
+    width: 50px;
+    height: 65px;
+
+    border-radius: 25px / 10px;
+
+    background: #60a5fa;
+}
+
+
+/* Hình nón */
+
+.shape.cone {
+    width: 0;
+    height: 0;
+
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-bottom: 65px solid #60a5fa;
+}
+
+
+/*==================================================
+                    MESSAGE
+==================================================*/
+
+.game-message {
+    width: min(800px, 90%);
+
+    min-height: 28px;
+
+    margin: 20px auto;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: opacity 0.2s;
+}
+
+.game-message.success {
+    color: #16a34a;
+}
+
+.game-message.error {
+    color: #ea580c;
+}
+
+
+/*==================================================
+                    BOTTOM BUTTONS
+==================================================*/
+
+.bottom-buttons {
+    width: min(1000px, 92%);
+
+    margin: 25px auto 35px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.bottom-buttons button {
+    border: none;
+
+    border-radius: 13px;
+
+    padding: 13px 22px;
+
+    font-family: "Lexend", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.bottom-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.restart-btn {
+    background: #e0f2fe;
+
+    color: #0369a1;
+}
+
+.back-btn {
+    background: #f1f5f9;
+
+    color: #475569;
+}
+
+
+/*==================================================
+                    RESULT BOX
+==================================================*/
+
+.result-box {
+    width: min(650px, 90%);
+
+    margin: 20px auto 50px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: white;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 35px rgba(15, 23, 42, 0.12);
+}
+
+.result-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+.result-box h2 {
+    margin: 0;
+
+    color: #1769aa;
+
+    font-size: 28px;
+}
+
+.result-box p {
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin: 12px 0;
+}
+
+.result-score {
+    display: inline-block;
+
+    margin: 10px 0 22px;
+
+    padding: 12px 25px;
+
+    border-radius: 14px;
+
+    background: #eff6ff;
+
+    color: #1769aa;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+.next-level-btn {
+    display: block;
+
+    margin: 0 auto;
+
+    border: none;
+
+    border-radius: 14px;
+
+    padding: 14px 25px;
+
+    background: #2196f3;
+
+    color: white;
+
+    font-family: "Lexend", sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.next-level-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(33, 150, 243, 0.25);
+}
+
+
+/*==================================================
+                    HIDDEN
+==================================================*/
+
+.hidden {
+    display: none !important;
+}
+
+
+/*==================================================
+                    ANIMATION
+==================================================*/
+
+@keyframes wrongShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/*==================================================
+                    RESPONSIVE
+==================================================*/
+
+@media (max-width: 850px) {
+
+    .level-section {
+        grid-template-columns: 1fr;
+    }
+
+    .game-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .matching-hero {
+        padding-top: 30px;
+    }
+
+    .matching-hero h1 {
+        font-size: 30px;
+    }
+
+    .game-info {
+        grid-template-columns: 1fr;
+    }
+
+    .game-column {
+        padding: 15px;
+    }
+
+    .cards-grid {
+        gap: 9px;
+    }
+
+    .match-card {
+        min-height: 90px;
+    }
+
+    .card-image {
+        font-size: 38px;
+    }
+
+    .card-word {
+        font-size: 16px;
+    }
+
+    .bottom-buttons {
+        flex-direction: column;
+    }
+
+    .bottom-buttons button {
+        width: 100%;
+    }
+
+}
+/* =========================================
+   PHÉP TÍNH
+========================================= */
+
+.math-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 90px;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    color:#4469b7;
+}
+
+.math-number {
+    min-width: 38px;
+    text-align: center;
+    color:#4469b7;
+}
+
+.math-symbol {
+    font-size: 34px;
+    font-weight: 800;
+    color:#4469b7;
+}
+
+.math-equal {
+    font-size: 25px;
+    font-weight: 600;
+    color:#4469b7;
+}

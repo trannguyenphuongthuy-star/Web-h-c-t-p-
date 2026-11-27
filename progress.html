@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiến Độ Học Tập</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="progress.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                📘
+                <span id="logoText">Học Tập</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html" id="menu-home">Trang Chủ</a>
+                <a href="learning.html" id="menu-learning">Trung Tâm Học Tập</a>
+                <a href="signlanguage.html" id="menu-sign">Phòng luyện phát âm</a>
+                <a href="games.html" id="menu-games">Trò Chơi</a>
+                <a href="progress.html" id="menu-progress" class="active">Tiến Độ</a>
+                <a href="resources.html" id="menu-resource">Tài Nguyên</a>
+            </nav>
+
+            <div class="language-switch">
+                <button type="button" onclick="changeLanguage('vi')">Việt</button>
+                <button type="button" onclick="changeLanguage('en')">Eng</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE TITLE -->
+        <section class="page-title">
+            <h1>📊 Tiến Độ Học Tập</h1>
+            <p>
+                Theo dõi hành trình học tập và những thành quả
+                mà em đã đạt được!
+            </p>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3>Bài học hoàn thành</h3>
+                <div class="stat-number" id="completedLessons">0</div>
+                <small>Trung Tâm Học Tập</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <h3>Chuỗi ngày hoạt động</h3>
+                <div class="stat-number" id="streakNumber">0</div>
+                <small>Ngày có hoạt động học tập</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <h3>Tổng điểm</h3>
+                <div class="stat-number" id="totalScore">0</div>
+                <small>Điểm tích lũy từ trò chơi</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎤</div>
+                <h3>Chủ đề hoàn thành</h3>
+                <div class="stat-number" id="completedTopics">0</div>
+                <small>Phòng luyện phát âm</small>
+            </div>
+        </section>
+
+        <!-- GARDEN AND POMODORO -->
+        <div class="garden-layout">
+
+            <!-- GREEN GARDEN -->
+            <section class="card garden-model">
+                <h2>🌳 Khu vườn của em</h2>
+                <p class="sub">
+                    Cây sẽ lớn lên sau mỗi chu trình học tập hoàn thành.
+                </p>
+
+                <div class="garden-scene" id="gardenScene">
+                    <!-- Giọt nước rơi khi bấm tưới cây -->
+                    <div class="falling-drop" id="fallingDrop">💧</div>
+
+                    <div class="garden-plant" id="plant">🌰</div>
+
+                    <div class="plant-name" id="plantName">
+                        Hạt giống nhỏ
+                    </div>
+
+                    <p class="plant-message" id="message">
+                        Hãy bắt đầu hành trình đầu tiên nhé!
+                    </p>
+                </div>
+
+                <div class="garden-progress-info">
+                    <span>Tiến trình phát triển</span>
+                    <strong id="percent">0%</strong>
+                </div>
+
+                <div class="garden-progress">
+                    <div class="garden-fill" id="fill"></div>
+                </div>
+
+                <div class="garden-stats">
+                    <div class="garden-stat">
+                        <strong id="sessions">0</strong>
+                        <span>Chu trình</span>
+                    </div>
+
+                    <div class="garden-stat water-btn" id="waterCard" title="Bấm để tưới cây">
+                        <strong id="water">0 💧</strong>
+                        <span id="waterLabel">Giọt nước</span>
+                    </div>
+
+                    <div class="garden-stat">
+                        <strong id="level">1/4</strong>
+                        <span>Cấp độ</span>
+                    </div>
+                </div>
+
+                <div class="garden-reward" id="reward"></div>
+            </section>
+
+            <!-- POMODORO -->
+            <section class="card pomodoro-model">
+                <h2>⏱️ Thời gian học tập</h2>
+                <p class="sub">
+                    Tùy chỉnh thời gian phù hợp với em.
+                </p>
+
+                <div class="pomodoro-mode" id="mode">
+                    📚 Thời gian học
+                </div>
+
+                <div class="pomodoro-clock" id="clock">
+                    25:00
+                </div>
+
+                <div class="pomodoro-settings">
+                    <div>
+                        <label for="studyInput">
+                            📖 Thời gian học (phút)
+                        </label>
+                        <input
+                            type="number"
+                            id="studyInput"
+                            min="1"
+                            max="180"
+                            value="25"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="breakInput">
+                            ☕ Thời gian nghỉ (phút)
+                        </label>
+                        <input
+                            type="number"
+                            id="breakInput"
+                            min="1"
+                            max="60"
+                            value="5"
+                        >
+                    </div>
+                </div>
+
+                <div class="pomodoro-buttons">
+                    <button type="button" class="garden-start" id="startBtn">
+                        ▶ Bắt đầu
+                    </button>
+
+                    <button type="button" class="garden-pause" id="pauseBtn">
+                        Ⅱ Tạm dừng
+                    </button>
+
+                    <button type="button" class="garden-reset" id="resetBtn">
+                        ↻ Đặt lại
+                    </button>
+                </div>
+
+                <div class="pomodoro-status" id="status">
+                    Cài đặt thời gian và bắt đầu học tập nhé!
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Học Tập - Hành trình học tập của bạn 🌱
+    </footer>
+
+    <!-- LOAD SHARED STREAK FIRST -->
+    <script type="module" src="streak.js"></script>
+    <!-- PROGRESS JAVASCRIPT -->
+    <script type="module" src="progress.js"></script>
+</body>
+</html>

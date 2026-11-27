@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ghép Cặp</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="matching.css">
+</head>
+
+<body>
+
+<!--==================================================
+                    HEADER
+==================================================-->
+
+<header class="header">
+
+    <div class="header-top">
+
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+
+            <span class="book-logo">
+                📘
+            </span>
+
+            <span id="logoText">
+                Học Tập
+            </span>
+
+        </a>
+
+
+        <!-- MENU -->
+        <nav class="nav-links">
+
+            <a href="index.html" id="navHome">
+                Trang Chủ
+            </a>
+
+            <a href="learning.html" id="navLearning">
+                Trung Tâm Học Tập
+            </a>
+
+            <a href="signlanguage.html" id="navSign">
+                Phòng luyện phát âm
+            </a>
+
+            <a href="games.html" class="active" id="navGames">
+                Trò Chơi
+            </a>
+
+            <a href="progress.html" id="navProgress">
+                Tiến Độ
+            </a>
+
+            <a href="resources.html" id="navResources">
+                Tài Nguyên
+            </a>
+
+        </nav>
+
+
+        <!-- LANGUAGE -->
+        <div class="language-switch">
+
+            <button onclick="changeLanguage('vi')">
+                Việt
+            </button>
+
+            <button onclick="changeLanguage('en')">
+                Eng
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!--==================================================
+                    GAME HERO
+==================================================-->
+
+<section class="matching-hero">
+
+    <div class="matching-icon">
+        🧩
+    </div>
+
+    <h1 id="gameTitle">
+        Ghép Cặp
+    </h1>
+
+    <p id="gameDescription">
+        Ghép đúng các cặp hình và từ với nhau
+    </p>
+
+</section>
+
+
+<!--==================================================
+                    LEVEL MENU
+==================================================-->
+
+<section class="level-section">
+
+    <button
+        class="level-btn active"
+        id="level1Btn"
+        onclick="selectLevel(1)"
+    >
+        Level 1
+        <small id="level1Text">Đồ vật</small>
+    </button>
+
+
+    <button
+        class="level-btn locked"
+        id="level2Btn"
+        onclick="selectLevel(2)"
+    >
+        🔒 Level 2
+        <small id="level2Text">
+            Phép tính & hình học
+        </small>
+    </button>
+
+
+    <button
+        class="level-btn locked"
+        id="level3Btn"
+        onclick="selectLevel(3)"
+    >
+        🔒 Level 3
+        <small id="level3Text">
+            Hình khối & thời gian
+        </small>
+    </button>
+
+</section>
+
+
+<!--==================================================
+                    GAME INFORMATION
+==================================================-->
+
+<section class="game-info">
+
+    <div class="info-box">
+
+        <div class="info-icon">
+            ⭐
+        </div>
+
+        <div>
+            <span id="scoreLabel">
+                Điểm
+            </span>
+
+            <strong id="score">
+                0
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <div class="info-icon">
+            🔄
+        </div>
+
+        <div>
+            <span id="attemptsLabel">
+                Lượt
+            </span>
+
+            <strong id="attempts">
+                0
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <div class="info-icon">
+            🧩
+        </div>
+
+        <div>
+            <span id="matchedLabel">
+                Cặp đã ghép
+            </span>
+
+            <strong>
+                <span id="matched">
+                    0
+                </span>
+                / 8
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <div class="info-icon">
+            🏆
+        </div>
+
+        <div>
+            <span id="levelLabel">
+                Level
+            </span>
+
+            <strong id="currentLevel">
+                1
+            </strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!--==================================================
+                    GAME AREA
+==================================================-->
+
+<main class="game-container">
+
+    <!-- CỘT A -->
+
+    <section class="game-column">
+
+        <div class="column-title image-title">
+
+            <span>
+                🖼️
+            </span>
+
+            <h2 id="columnATitle">
+                Cột A
+            </h2>
+
+            <p id="columnASubtitle">
+                Hình ảnh
+            </p>
+
+        </div>
+
+
+        <div
+            class="cards-grid"
+            id="imageColumn"
+        >
+        </div>
+
+    </section>
+
+
+    <!-- CỘT B -->
+
+    <section class="game-column">
+
+        <div class="column-title word-title">
+
+            <span>
+                🔤
+            </span>
+
+            <h2 id="columnBTitle">
+                Cột B
+            </h2>
+
+            <p id="columnBSubtitle">
+                Từ ngữ
+            </p>
+
+        </div>
+
+
+        <div
+            class="cards-grid"
+            id="wordColumn"
+        >
+        </div>
+
+    </section>
+
+</main>
+
+
+<!--==================================================
+                    GAME MESSAGE
+==================================================-->
+
+<div
+    class="game-message"
+    id="gameMessage"
+>
+</div>
+
+
+<!--==================================================
+                    BOTTOM BUTTONS
+==================================================-->
+
+<section class="bottom-buttons">
+
+    <button
+        class="restart-btn"
+        onclick="restartLevel()"
+        id="restartBtn"
+    >
+        🔄 Chơi Lại
+    </button>
+
+
+    <button
+        class="back-btn"
+        onclick="goBackToGames()"
+        id="backBtn"
+    >
+        ← Về Trò Chơi
+    </button>
+
+</section>
+
+
+<!--==================================================
+                    RESULT
+==================================================-->
+
+<section
+    class="result-box hidden"
+    id="resultBox"
+>
+
+    <div class="result-icon">
+        🎉
+    </div>
+
+    <h2 id="resultTitle">
+        Chúc mừng!
+    </h2>
+
+    <p id="resultText">
+        Bạn đã hoàn thành level.
+    </p>
+
+    <div class="result-score">
+        ⭐
+        <span id="resultScore">
+            0
+        </span>
+
+        <span id="resultScoreText">
+            điểm
+        </span>
+    </div>
+
+
+    <button
+        class="next-level-btn"
+        id="nextLevelBtn"
+        onclick="nextLevel()"
+    >
+        Level tiếp theo →
+    </button>
+
+</section>
+
+
+<!--==================================================
+                    JAVASCRIPT
+==================================================-->
+<script type="module" src="streak.js"></script>
+<script type="module" src="matching.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,923 @@
+/*==================================================
+                    RESET
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    font-family:"Lexend",sans-serif;
+
+    background:#f4f9ff;
+
+    color:#1f2937;
+
+    min-height:100vh;
+
+}
+
+
+/*==================================================
+                    HEADER
+==================================================*/
+
+.header{
+
+    width:100%;
+
+    height:88px;
+
+    background:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+}
+
+
+.header:hover{
+
+    box-shadow:0 8px 25px rgba(59,130,246,.12);
+
+}
+
+
+.header-top{
+
+    width:100%;
+
+    max-width:1500px;
+
+    padding:0 65px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+/*==================================================
+                    LOGO
+==================================================*/
+
+.logo{
+    display:flex;
+    align-items:center;
+
+    gap:20px;
+
+    flex-shrink:0;
+
+    text-decoration:none;
+}
+
+
+/* Ô vuông xanh */
+
+.logo-icon{
+    width:64px;
+    height:64px;
+
+    background:#08AFC1;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-family:"Lexend", sans-serif;
+    font-size:32px;
+    font-weight:800;
+
+    line-height:1;
+}
+
+
+/* Chữ Học Tập */
+
+.logo span{
+    font-family:"Lexend", sans-serif;
+
+    font-size:30px;
+    font-weight:800;
+
+    color:#2F80ED;
+
+    line-height:1;
+
+    white-space:nowrap;
+}
+
+
+/*==================================================
+                        MENU
+==================================================*/
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:42px;
+
+    margin-left:40px;
+
+    flex:1;
+
+}
+
+
+.nav-links li{
+
+    list-style:none;
+
+}
+
+
+.nav-links a{
+
+    position:relative;
+
+    color:#2F3640;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+
+.nav-links a:hover{
+
+    color:#3B82F6;
+
+}
+
+
+.nav-links a.active{
+
+    color:#3B82F6;
+
+}
+
+
+/* GẠCH DƯỚI */
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:3px;
+
+    background:#3B82F6;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+}
+
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+
+    width:100%;
+
+}
+
+
+/*==================================================
+                LANGUAGE BUTTON
+==================================================*/
+
+
+.language-switch{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-left:40px;
+    flex-shrink:0;
+}
+
+.language-switch button{
+    width:74px;
+    height:44px;
+    border:none;
+    border-radius:14px;
+
+    background:#2D8CF0;
+    color:#fff;
+
+    font-family:"Lexend", sans-serif;
+    font-size:16px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.language-switch button:hover{
+    background:#1877F2;
+    transform:translateY(-2px);
+}
+
+
+/*==================================================
+                    HERO
+==================================================*/
+
+.games-hero{
+
+    width:100%;
+
+    padding:55px 20px 40px;
+
+    text-align:center;
+
+}
+
+
+.hero-icon{
+
+    font-size:58px;
+
+    margin-bottom:8px;
+
+}
+
+
+.games-hero h1{
+
+    font-size:58px;
+
+    font-weight:800;
+
+    color:#172033;
+
+    margin-bottom:10px;
+
+}
+
+
+.games-hero p{
+
+    font-size:22px;
+
+    color:#64748b;
+
+}
+
+
+/*==================================================
+                GAMES CONTAINER
+==================================================*/
+
+.games-container{
+
+    width:100%;
+
+    max-width:1250px;
+
+    margin:0 auto;
+
+}
+
+
+/*==================================================
+                    GAME GRID
+==================================================*/
+
+.games-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:32px;
+
+    padding:20px 20px 70px;
+
+}
+
+
+/*==================================================
+                    GAME CARD
+==================================================*/
+
+.game-card{
+
+    position:relative;
+
+    min-height:225px;
+
+    padding:32px;
+
+    border-radius:24px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.07);
+
+    transition:.3s;
+
+    overflow:hidden;
+
+}
+
+
+.game-card:hover{
+
+    transform:translateY(-7px);
+
+    box-shadow:0 17px 35px rgba(0,0,0,.12);
+
+}
+
+
+/*==================================================
+                    CARD COLORS
+==================================================*/
+
+.game-card.blue{
+
+    background:#dff1ff;
+
+}
+
+
+.game-card.orange{
+
+    background:#ffdfb5;
+
+}
+
+
+.game-card.green{
+
+    background:#d4f8e5;
+
+}
+
+
+.game-card.gray{
+
+    background:#f1f1f1;
+
+}
+
+
+/*==================================================
+                    GAME ICON
+==================================================*/
+
+.game-icon{
+
+    position:absolute;
+
+    top:28px;
+
+    right:28px;
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:29px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+}
+
+
+/*==================================================
+                    GAME TITLE
+==================================================*/
+
+.game-card h2{
+
+    margin:0 90px 12px 0;
+
+    font-size:28px;
+
+    font-weight:800;
+
+    color:#1f2937;
+
+}
+
+
+.game-card p{
+
+    min-height:52px;
+
+    margin-bottom:28px;
+
+    font-size:17px;
+
+    line-height:1.55;
+
+    color:#475569;
+
+}
+
+
+/*==================================================
+                    PLAY BUTTON
+==================================================*/
+
+.play-btn{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#078bd3;
+
+    color:#fff;
+
+    font-family:"Lexend",sans-serif;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.play-btn:hover{
+
+    background:#0879b8;
+
+    transform:translateY(-2px);
+
+}
+
+
+/*==================================================
+                LEADERBOARD
+==================================================*/
+
+.leaderboard-section{
+
+    width:calc(100% - 40px);
+
+    margin:0 auto 80px;
+
+    padding:45px;
+
+    background:#fff;
+
+    border-radius:28px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.07);
+
+}
+
+
+/*==================================================
+                LEADERBOARD HEADER
+==================================================*/
+
+.leaderboard-header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+
+.leaderboard-icon{
+
+    font-size:48px;
+
+    margin-bottom:5px;
+
+}
+
+
+.leaderboard-header h2{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    color:#172033;
+
+    margin-bottom:8px;
+
+}
+
+
+.leaderboard-header p{
+
+    font-size:19px;
+
+    color:#64748b;
+
+}
+
+
+/*==================================================
+                LEADERBOARD LIST
+==================================================*/
+
+.leaderboard-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+
+.leaderboard-item,
+.leaderboard-row{
+
+    min-height:76px;
+
+    padding:16px 26px;
+
+    border-radius:18px;
+
+    background:#f7f8fa;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+}
+
+
+.leaderboard-item.empty{
+
+    justify-content:center;
+
+    color:#64748b;
+
+}
+
+
+.rank,
+.rank-badge,
+.rank-medal{
+
+    width:38px;
+
+    font-size:24px;
+
+    text-align:center;
+
+    flex-shrink:0;
+
+}
+
+
+.player-info,
+.leaderboard-left{
+
+    flex:1;
+
+    min-width:0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+
+.player-info strong,
+.player-name,
+.leaderboard-name{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:#172033;
+
+}
+
+
+.score-box,
+.player-score,
+.leaderboard-score{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    white-space:nowrap;
+
+    flex-shrink:0;
+
+}
+
+
+.score-star{
+
+    font-size:17px;
+
+}
+
+
+.score-num{
+
+    font-size:18px;
+
+    font-weight:800;
+
+    color:#172033;
+
+}
+
+
+.score-unit{
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:#64748b;
+
+}
+
+/*==================================================
+                    RESPONSIVE
+==================================================*/
+
+@media(max-width:1100px){
+
+    .header-top{
+
+        padding:0 30px;
+
+    }
+
+
+    .nav-links{
+
+        gap:22px;
+
+        margin-left:25px;
+
+    }
+
+
+    .nav-links a{
+
+        font-size:15px;
+
+    }
+
+
+    .language-switch{
+
+        margin-left:20px;
+
+    }
+
+}
+
+
+@media(max-width:850px){
+
+    .header{
+
+        height:auto;
+
+        min-height:88px;
+
+    }
+
+
+    .header-top{
+
+        flex-wrap:wrap;
+
+        padding:15px 25px;
+
+        gap:15px;
+
+    }
+
+
+    .nav-links{
+
+        order:3;
+
+        width:100%;
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+        margin-left:0;
+
+        gap:20px;
+
+    }
+
+
+    .language-switch{
+
+        margin-left:auto;
+
+    }
+
+
+    .games-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .logo span{
+
+        font-size:23px;
+
+    }
+
+
+    .logo-icon{
+
+        width:36px;
+
+        height:36px;
+
+    }
+
+
+    .language-switch button{
+
+        width:60px;
+
+        height:40px;
+
+        font-size:14px;
+
+    }
+
+
+    .games-hero{
+
+        padding-top:40px;
+
+    }
+
+
+    .games-hero h1{
+
+        font-size:42px;
+
+    }
+
+
+    .games-hero p{
+
+        font-size:17px;
+
+    }
+
+
+    .games-grid{
+
+        padding:10px 15px 50px;
+
+        gap:20px;
+
+    }
+
+
+    .game-card{
+
+        padding:25px;
+
+    }
+
+
+    .game-card h2{
+
+        font-size:25px;
+
+    }
+
+
+    .game-card p{
+
+        font-size:16px;
+
+    }
+
+
+    .leaderboard-section{
+
+        width:calc(100% - 30px);
+
+        padding:30px 20px;
+
+    }
+
+
+    .leaderboard-header h2{
+
+        font-size:32px;
+
+    }
+
+}
+/* In đậm chữ "điểm" trên Bảng Xếp Hạng */
+.score-box,
+.player-score,
+.leaderboard-score,
+.score-num,
+.score-unit {
+    font-weight: 800 !important;
+    color: #172033 !important;
+}
+
+/* Căn giữa đẹp cho phần footer dưới cùng */
+.footer {
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center !important;
+    background: #eaf5ff;
+    color: #64748b;
+    display: block !important;
+}
+
+.footer h3,
+.footer p {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+}

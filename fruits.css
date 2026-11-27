@@ -1,0 +1,589 @@
+/* ==================================================
+                     FRUITS.CSS
+        GIAO DIỆN BÀI 3: TRÁI CÂY & LUYỆN AI
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Lexend", sans-serif;
+}
+
+body {
+    background: #f4fbf7;
+    color: #1e293b;
+}
+
+/* ==================================================
+                        HEADER
+================================================== */
+
+.header {
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-top {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 800;
+    color: #16a34a;
+}
+
+.book-logo {
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 15px;
+    padding-bottom: 4px;
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #16a34a;
+    border-bottom: 2px solid #16a34a;
+}
+
+.language-switch {
+    display: flex;
+    gap: 8px;
+}
+
+.language-switch button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #1e293b;
+    transition: 0.25s;
+}
+
+.language-switch button.active {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+/* ==================================================
+                    HERO SECTION
+================================================== */
+
+.alphabet-hero {
+    text-align: center;
+    padding: 46px 20px 26px;
+    background: linear-gradient(180deg, #dcfce7 0%, #f4fbf7 100%);
+}
+
+.hero-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.hero-icon {
+    font-size: 44px;
+    animation: floatFruit 2.8s ease-in-out infinite;
+}
+
+@keyframes floatFruit {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.alphabet-hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.alphabet-hero p {
+    font-size: 16px;
+    color: #475569;
+}
+
+/* ==================================================
+                  MAIN CONTAINER
+================================================== */
+
+.alphabet-container {
+    max-width: 1180px;
+    margin: auto;
+    padding: 24px 20px 60px;
+}
+
+.alphabet-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.alphabet-intro h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #15803d;
+    margin-bottom: 6px;
+}
+
+.alphabet-intro p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* ==================================================
+                LƯỚI THẺ TRÁI CÂY
+================================================== */
+
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.letter-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px 18px 20px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.07);
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.letter-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(22, 163, 74, 0.14);
+    border-color: #86efac;
+}
+
+.letter-image {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease;
+}
+
+.letter-card:hover .letter-image {
+    transform: scale(1.08);
+}
+
+.letter-image img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.word {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.sound-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.sound-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 14px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.sound-btn:hover {
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    transform: scale(1.02);
+}
+
+.sound-btn.playing {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    animation: pulseSound 0.9s infinite;
+}
+
+@keyframes pulseSound {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+/* ==================================================
+                    GHI CHÚ
+================================================== */
+
+.alphabet-note {
+    margin-top: 34px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 18px 24px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    border: 1px solid #bbf7d0;
+}
+
+/* ==================================================
+            KHU VỰC LUYỆN PHÁT ÂM CÙNG AI
+================================================== */
+
+.ai-practice-wrapper {
+    margin-top: 30px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    border: 2px solid #bbf7d0;
+}
+
+.ai-practice-toggle {
+    width: 100%;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+    border: none;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.25s;
+}
+
+.ai-practice-toggle:hover {
+    background: linear-gradient(135deg, #dcfce7 0%, #cffafe 100%);
+}
+
+.ai-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ai-toggle-icon {
+    width: 52px;
+    height: 52px;
+    background: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+}
+
+.ai-toggle-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.ai-toggle-sub {
+    font-size: 14px;
+    color: #475569;
+}
+
+.ai-toggle-arrow {
+    background: #ffffff;
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.ai-practice-body {
+    display: none;
+    padding: 26px 28px 30px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.ai-practice-body.open {
+    display: block;
+}
+
+/* Thanh tiến độ */
+.ai-progress-bar-box {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.ai-progress-info {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #15803d;
+    margin-bottom: 8px;
+}
+
+.ai-progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ai-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+/* Lưới chọn trái cây luyện đọc */
+.practice-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.practice-letter-btn {
+    position: relative;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.practice-letter-btn:hover {
+    border-color: #4ade80;
+    background: #f0fdf4;
+    transform: translateY(-2px);
+}
+
+.practice-letter-btn.active {
+    border-color: #16a34a;
+    background: #dcfce7;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.16);
+}
+
+.practice-letter-btn.passed {
+    border-color: #22c55e;
+    background: #f0fdf4;
+}
+
+.practice-letter-btn.needs-fix {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.p-badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 12px;
+}
+
+.p-char {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.p-word {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    text-align: center;
+}
+
+/* Khung Studio thu âm */
+.ai-studio-card {
+    display: none;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.ai-studio-card.visible {
+    display: block;
+}
+
+.studio-target {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.studio-big-letter {
+    width: 82px;
+    height: 82px;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.studio-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.studio-word-info h4 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.studio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.btn-studio {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.25s;
+}
+
+.btn-sample {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.btn-sample:hover {
+    background: #bae6fd;
+}
+
+.btn-record {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.btn-record:hover {
+    background: #15803d;
+}
+
+.btn-record.recording {
+    background: #dc2626;
+    animation: pulseRec 1s infinite;
+}
+
+@keyframes pulseRec {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+}
+
+.btn-replay {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-replay:hover {
+    background: #e2e8f0;
+}
+
+/* Hiệu ứng AI đang phân tích */
+.ai-analyzing-box {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-top: 10px;
+}
+
+.ai-analyzing-box.active {
+    display: flex;
+}
+
+.ai-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #bfdbfe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spinAI 0.8s linear infinite;
+}
+
+@keyframes spinAI {
+    to { transform: rotate(360deg); }
+}
+
+/* Kết quả nhận xét từ AI */
+.ai-feedback-box {
+    display: none;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.ai-feedback-box.success {
+    display: block;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    color: #14532d;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phản Xạ - Học Tập</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reflex.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-top">
+        <a href="index.html" class="logo">
+            <span class="book-logo">📘</span>
+            <span id="logoText">Học Tập</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html" id="menu-home">Trang Chủ</a></li>
+                <li><a href="learning.html" id="menu-learning">Trung Tâm Học Tập</a></li>
+                <li><a href="signlanguage.html" id="menu-sign">Phòng luyện phát âm</a></li>
+                <li><a href="games.html" id="menu-games" class="active">Trò Chơi</a></li>
+                <li><a href="progress.html" id="menu-progress">Tiến Độ</a></li>
+                <li><a href="resources.html" id="menu-resource">Tài Nguyên</a></li>
+            </ul>
+        </nav>
+
+        <div class="language-switch">
+            <button type="button" id="viBtn" class="active" onclick="changeLanguage('vi')">Việt</button>
+            <button type="button" id="enBtn" onclick="changeLanguage('en')">Eng</button>
+        </div>
+    </div>
+</header>
+
+<section class="reflex-hero">
+    <div class="hero-top-row">
+        <a href="games.html" class="back-btn" id="backGamesBtn">← Quay lại Trò Chơi</a>
+        <div class="score-pill">
+            <span id="totalScoreLabel">⭐ Tổng điểm:</span>
+            <strong id="totalGameScore">0</strong>
+        </div>
+    </div>
+    <h1 id="reflexMainTitle">⚡ Trò Chơi Phản Xạ</h1>
+    <p id="reflexMainSub">Nghe kỹ âm thanh và bấm thật nhanh vào ô đúng đang chui lên từ các hố! Đúng +10 điểm, sai không bị trừ điểm.</p>
+</section>
+
+<main class="reflex-container">
+    <!-- THANH CHỌN 3 BÀI PHẢN XẠ -->
+    <div class="mode-bar" id="modeBar">
+        <button type="button" class="mode-btn active" data-mode="normal" id="modeNormalBtn">
+            ⚡ Phản xạ thường (30s)
+        </button>
+        <button type="button" class="mode-btn" data-mode="fast" id="modeFastBtn">
+            🔥 Phản xạ nhanh (25s)
+        </button>
+        <button type="button" class="mode-btn" data-mode="items_colors" id="modeItemsColorsBtn">
+            🎨 Đồ vật & Màu sắc (30s)
+        </button>
+    </div>
+
+    <!-- KHUNG CHƠI PHẢN XẠ DẠNG HỐ CHUI LÊN -->
+    <section class="reflex-arena" id="reflexArena">
+        <div class="arena-top-bar">
+            <div class="hud-group">
+                <div class="hud-badge score-badge">
+                    <span id="sessionScoreLabel">🎯 Điểm lượt:</span>
+                    <strong id="sessionScore">0</strong>
+                </div>
+                <div class="hud-badge combo-badge">
+                    <span>🔥 COMBO</span>
+                    <strong id="comboCount">0</strong>
+                </div>
+                <div class="hud-badge time-badge">
+                    <span>⏱️</span>
+                    <strong id="timeLeftText">30.0s</strong>
+                </div>
+            </div>
+
+            <div class="target-banner">
+                <span class="target-sub" id="targetPromptText">🎧 Nghe và tự bấm ô đúng!</span>
+                <button type="button" class="btn-listen" id="btnReplayTarget">
+                    🔊 Nghe lại
+                </button>
+                <button type="button" class="btn-restart-mini" id="btnRestartGame">
+                    🔄 Chơi lại
+                </button>
+            </div>
+        </div>
+
+        <div class="status-toast" id="statusToast">Nghe âm thanh và bấm nhanh vào mục tiêu đúng đang chui lên!</div>
+
+        <!-- LƯỚI 12 HỐ PHẢN XẠ -->
+        <div class="holes-grid" id="holesGrid"></div>
+    </section>
+
+    <!-- BẢNG KẾT THÚC KHI HẾT GIỜ -->
+    <section class="summary-card" id="summaryCard" style="display: none;">
+        <div class="summary-icon">🏆</div>
+        <h2 id="summaryTitle">Hết giờ rồi!</h2>
+        <p id="summaryDesc">Tổng kết lượt phản xạ vừa xong của bạn.</p>
+
+        <div class="summary-stats">
+            <div class="stat-box">
+                <strong id="summaryHits">0</strong>
+                <span id="statHitsLabel">Mục tiêu bấm đúng</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryPoints">+0đ</strong>
+                <span id="statPointsLabel">Điểm kiếm được</span>
+            </div>
+            <div class="stat-box">
+                <strong id="summaryBestCombo">0</strong>
+                <span id="statComboLabel">Combo cao nhất</span>
+            </div>
+        </div>
+
+        <div class="summary-btns">
+            <button type="button" class="btn-secondary-action" id="btnPlayAgain">🔄 Chơi lại ngay</button>
+            <a href="games.html" class="btn-primary-action" id="btnBackToGames">← Về trang Trò Chơi</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Học Tập | Learning Website</p>
+</footer>
+
+<script type="module" src="streak.js"></script>
+<script type="module" src="reflex.js"></script>
+</body>
+</html>

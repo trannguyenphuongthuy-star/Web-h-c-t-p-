@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bài 3: Trái cây - Học Tập</title>
+
+    <!-- FONT -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="alphabet.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+                    HEADER
+================================================== -->
+
+<header class="header">
+
+    <div class="header-top">
+
+        <!-- LOGO -->
+        <a href="index.html"
+           class="logo">
+
+            <span class="book-logo">
+                📘
+            </span>
+
+            <span id="logoText">
+                Học Tập
+            </span>
+
+        </a>
+
+        <!-- MENU -->
+        <nav>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html"
+                       id="menu-home">
+                        Trang Chủ
+                    </a>
+                </li>
+
+                <li>
+                    <a href="learning.html"
+                       id="menu-learning">
+                        Trung Tâm Học Tập
+                    </a>
+                </li>
+
+                <li>
+                    <a href="signlanguage.html"
+                       id="menu-sign"
+                       class="active">
+                        Phòng luyện phát âm
+                    </a>
+                </li>
+
+                <li>
+                    <a href="games.html"
+                       id="menu-games">
+                        Trò Chơi
+                    </a>
+                </li>
+
+                <li>
+                    <a href="progress.html"
+                       id="menu-progress">
+                        Tiến Độ
+                    </a>
+                </li>
+
+                <li>
+                    <a href="resources.html"
+                       id="menu-resource">
+                        Tài Nguyên
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- NGÔN NGỮ -->
+        <div class="language-switch">
+
+            <button id="viBtn"
+                    class="active"
+                    onclick="changeLanguage('vi')">
+                Việt
+            </button>
+
+            <button id="enBtn"
+                    onclick="changeLanguage('en')">
+                Eng
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+                    TIÊU ĐỀ
+================================================== -->
+
+<section class="alphabet-hero">
+
+    <div class="hero-title">
+
+        <span class="hero-icon">
+            🍓
+        </span>
+
+        <h1 id="pageTitle">
+            Bài 3: Trái cây
+        </h1>
+
+    </div>
+
+    <p id="pageDescription">
+        Học từ vựng về các loại trái cây, nghe cách đọc và luyện phát âm cùng AI
+    </p>
+
+</section>
+
+
+<!-- ==================================================
+                BẢNG TRÁI CÂY
+================================================== -->
+
+<main class="alphabet-container">
+
+
+    <section class="alphabet-intro">
+
+        <h2 id="fruitsTitle">
+            Các loại trái cây
+        </h2>
+
+        <p id="fruitsDescription">
+            Nhấn nút 🔊 để nghe cách đọc tên từng loại trái cây
+        </p>
+
+    </section>
+
+
+    <!-- CÁC THẺ TRÁI CÂY ĐƯỢC JS TẠO Ở ĐÂY -->
+    <div id="fruitsGrid"
+         class="alphabet-grid">
+    </div>
+
+
+    <div class="alphabet-note"
+         id="fruitsNote">
+
+        💡 Mỗi thẻ có nút 🔊 để nghe cách đọc. Sau khi nghe, em hãy mở <strong>Khu vực luyện phát âm</strong> bên dưới để thu âm và để AI nghe kỹ từng âm tiết nhé!
+
+    </div>
+
+
+    <!-- ==================================================
+            KHU VỰC LUYỆN PHÁT ÂM CÙNG AI (BÀI 3)
+    ================================================== -->
+    <section class="ai-practice-wrapper" id="aiPracticeSection">
+
+        <button type="button" class="ai-practice-toggle" id="togglePracticeBtn">
+            <div class="ai-toggle-left">
+                <div class="ai-toggle-icon">🎙️</div>
+                <div>
+                    <h3 class="ai-toggle-title" id="aiZoneTitle">Khu vực luyện phát âm</h3>
+                    <p class="ai-toggle-sub" id="aiZoneSub">Ấn vào đây để chọn từng loại trái cây, thu âm và để AI nghe kỹ cách đọc, sửa lỗi rõ ràng</p>
+                </div>
+            </div>
+            <span class="ai-toggle-arrow" id="aiToggleArrow">▼ Mở luyện tập</span>
+        </button>
+
+        <div class="ai-practice-body" id="aiPracticeBody">
+
+            <!-- THANH TIẾN ĐỘ ĐỌC -->
+            <div class="ai-progress-bar-box">
+                <div class="ai-progress-info" id="aiProgressText">
+                    Tiến độ luyện đọc: 0 / 20 loại trái cây đạt chuẩn
+                </div>
+                <div class="ai-progress-track">
+                    <div class="ai-progress-fill" id="aiProgressFill"></div>
+                </div>
+            </div>
+
+            <!-- LƯỚI TRÁI CÂY ĐỂ CHỌN ĐỌC -->
+            <p style="font-weight: 600; color: #334155; margin-bottom: 12px;" id="aiSelectPrompt">
+                👇 Em hãy bấm chọn một loại trái cây bên dưới rồi đọc rõ ràng vào micro:
+            </p>
+            <div class="practice-mini-grid" id="practiceMiniGrid"></div>
+
+            <!-- KHUNG THU ÂM & AI PHÂN TÍCH CHUYÊN SÂU -->
+            <div class="ai-studio-card" id="aiStudioCard">
+                <div class="studio-header">
+                    <div class="studio-target">
+                        <div class="studio-big-letter" id="studioVisual">🍎</div>
+                        <div class="studio-word-info">
+                            <h4 id="studioWord">Quả táo</h4>
+                            <p id="studioHint" style="color: #0284c7; font-weight: 600; margin-top: 4px;">
+                                Đọc rõ từng tiếng, đúng thanh điệu và không nuốt âm.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-controls">
+                    <button type="button" class="btn-studio btn-sample" id="btnPlaySample">
+                        🔊 Nghe cách đọc
+                    </button>
+
+                    <button type="button" class="btn-studio btn-record" id="btnToggleRecord">
+                        🎙️ Bắt đầu thu âm
+                    </button>
+
+                    <button type="button" class="btn-studio btn-replay" id="btnReplayUser" style="display: none;">
+                        🎧 Nghe lại giọng của em
+                    </button>
+                </div>
+
+                <!-- HIỆU ỨNG AI ĐANG NGHE KỸ & PHÂN TÍCH -->
+                <div class="ai-analyzing-box" id="aiAnalyzingBox">
+                    <div class="ai-spinner"></div>
+                    <span id="aiAnalyzingText">🤖 AI đang nghe kỹ từng âm tiết, phụ âm và dấu thanh của em (3 giây)...</span>
+                </div>
+
+                <!-- KẾT QUẢ PHÂN TÍCH CHI TIẾT TỪ AI -->
+                <div class="ai-feedback-box" id="aiFeedbackBox"></div>
+            </div>
+
+            <!-- NÚT HOÀN THÀNH BÀI HỌC -->
+            <div class="ai-bottom-actions">
+                <span style="font-size: 13.5px; color: #64748b;" id="unlockHintText">
+                    🔒 Đọc đạt chuẩn tất cả trái cây để mở khóa nút Hoàn thành.
+                </span>
+
+                <button type="button" class="btn-complete-lesson" id="btnCompleteLesson3" disabled>
+                    🔒 Hoàn thành bài học
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==================================================
+        HỘP THOẠI HỎI LƯU KHI ĐANG ĐỌC DỞ MÀ THOÁT
+================================================== -->
+<div class="exit-save-overlay" id="exitSaveOverlay">
+    <div class="exit-save-modal">
+        <div style="font-size: 42px;">💾</div>
+        <h3 id="exitModalTitle">Bạn có muốn lưu file âm thanh không?</h3>
+        <p id="exitModalDesc">
+            Nếu chọn <strong>Có</strong>, hệ thống sẽ giữ lại các loại trái cây đã luyện, file ghi âm và nhận xét của AI để hôm sau vào em có thể nghe lại và làm tiếp mà không cần đọc lại phần đã đạt.<br>
+            Nếu chọn <strong>Không</strong>, toàn bộ bản ghi âm và tiến độ đang làm dở của bài này sẽ bị xóa.
+        </p>
+        <div class="exit-modal-btns">
+            <button type="button" class="btn-modal-yes" id="btnSaveAndLeave">Có, lưu lại</button>
+            <button type="button" class="btn-modal-no" id="btnDiscardAndLeave">Không, xóa hết</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ==================================================
+                    FOOTER
+================================================== -->
+
+<footer class="footer">
+
+    <h3>
+        🍓
+        <span id="footerTitle">
+            Luyện phát âm
+        </span>
+    </h3>
+
+    <p id="footerText">
+        Luyện phát âm mỗi ngày để nói rõ và tự tin hơn!
+    </p>
+
+    <p>
+        © 2026 Học Tập | Learning Website
+    </p>
+
+</footer>
+
+
+<!-- ==================================================
+                    JAVASCRIPT
+================================================== -->
+
+<script type="module" src="streak.js"></script>
+<script type="module" src="fruits.js"></script>
+
+
+</body>
+
+</html>

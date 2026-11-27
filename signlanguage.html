@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎙️ Phòng Luyện Phát Âm</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signlanguage.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="header-top">
+
+            <a href="index.html" class="logo">
+                <span class="book-logo">📘</span>
+                <span id="logoText">Học Tập</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html" id="menu-home">
+                    Trang Chủ
+                </a>
+
+                <a href="learning.html" id="menu-learning">
+                    Trung Tâm Học Tập
+                </a>
+
+                <a href="signlanguage.html"
+                   id="menu-sign"
+                   class="active">
+                    Phòng Luyện Phát Âm
+                </a>
+
+                <a href="games.html" id="menu-games">
+                    Trò Chơi
+                </a>
+
+                <a href="progress.html" id="menu-progress">
+                    Tiến Độ
+                </a>
+
+                <a href="resources.html" id="menu-resource">
+                    Tài Nguyên
+                </a>
+
+            </nav>
+
+            <div class="language-switch">
+
+                <button type="button" onclick="changeLanguage('vi')">
+                    Việt
+                </button>
+
+                <button type="button" onclick="changeLanguage('en')">
+                    Eng
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= TIÊU ĐỀ ================= -->
+
+    <section class="sign-hero">
+
+        <h1 id="signTitle">
+            🎙️ Phòng Luyện Phát Âm
+        </h1>
+
+        <p id="signDescription">
+            Luyện phát âm và cải thiện kỹ năng nói
+        </p>
+
+    </section>
+
+
+    <!-- ================= 4 BÀI HỌC ================= -->
+
+    <section class="course-container">
+
+
+        <!-- BÀI 1 -->
+
+        <div class="course-card course-blue">
+
+            <div class="course-icon">
+                <i class="fa-solid fa-hand"></i>
+            </div>
+
+            <h2 id="topicTitle1">
+                Bài 1: Bảng chữ cái
+            </h2>
+
+            <p id="topicDescription1">
+                Học các chữ cái trong bảng chữ cái
+            </p>
+
+            <button
+                type="button"
+                class="watch-btn"
+                onclick="window.location.href='alphabet.html'">
+                Xem bài học
+
+            </button>
+
+            <div class="completed-status" id="completedStatus1"></div>
+
+        </div>
+
+
+        <!-- BÀI 2 -->
+
+        <div class="course-card course-orange">
+
+            <div class="course-icon">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <h2 id="topicTitle2">
+                Bài 2: Động vật
+            </h2>
+
+            <p id="topicDescription2">
+                Học từ vựng về các loài động vật
+            </p>
+
+            <button
+                type="button"
+                class="watch-btn"
+                onclick="window.location.href='animals.html'">
+
+                Xem bài học
+
+            </button>
+
+            <div class="completed-status" id="completedStatus2"></div>
+
+        </div>
+
+
+    <!-- BÀI 3 -->
+
+        <div class="course-card course-green">
+
+            <div class="course-icon">
+                <i class="fa-solid fa-font"></i>
+            </div>
+
+            <h2 id="topicTitle3">
+                Bài 3: Trái cây
+            </h2>
+
+            <p id="topicDescription3">
+                Học từ vựng về các loại trái cây
+            </p>
+
+            <button
+                type="button"
+                class="watch-btn"
+                onclick="window.location.href='fruits.html'">
+
+                Xem bài học
+
+            </button>
+
+            <div class="completed-status" id="completedStatus3"></div>
+
+        </div>
+
+        <!-- BÀI 4 -->
+
+        <div class="course-card course-gray">
+
+            <div class="course-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h2 id="topicTitle4">
+                Bài 4: Các đồ vật quen thuộc
+            </h2>
+
+            <p id="topicDescription4">
+                Học từ vựng về các đồ vật quen thuộc
+            </p>
+
+            <button
+                type="button"
+                class="watch-btn"
+                onclick="window.location.href='objects.html'">
+
+                Xem bài học
+
+            </button>
+
+            <div class="completed-status" id="completedStatus4"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= THỐNG KÊ ================= -->
+
+    <section class="learning-stats">
+
+        <div class="stat-card">
+            <h2 id="totalTopic">4</h2>
+            <p id="totalTopicText">Tổng Chủ Đề</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="completedTopic">0</h2>
+            <p id="completedTopicText">Đã Hoàn Thành</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="signProgress">0%</h2>
+            <p id="signProgressText">Tiến Độ Học Tập</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="streakNumber">🔥 0</h2>
+            <p id="streakText">Streak</p>
+        </div>
+
+    </section>
+
+
+    <!-- ================= VIDEO MODAL ================= -->
+
+    <div class="video-modal" id="signVideoModal">
+
+        <div class="video-box">
+
+            <button
+                type="button"
+                class="close-video"
+                onclick="closeSignVideo()">
+
+                ×
+
+            </button>
+
+            <video id="signVideo" controls>
+
+                <source
+                    id="signVideoSource"
+                    src=""
+                    type="video/mp4">
+
+                Trình duyệt của bạn không hỗ trợ video.
+
+            </video>
+
+            <div class="video-actions">
+
+                <p id="videoProgressText">
+                    Tiến độ video: 0%
+                </p>
+
+                <button
+                    type="button"
+                    id="completeTopicBtn"
+                    class="complete-topic-btn"
+                    disabled
+                    onclick="finishCurrentTopic()">
+
+                    🔒 Hoàn thành
+
+                </button>
+
+                <p id="videoHint">
+                    Hãy xem hết video để mở nút Hoàn thành.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script type="module" src="signlanguage.js"></script>
+    <script type="module" src="streak.js"></script>
+
+</body>
+
+</html>

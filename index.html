@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Học Tập</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!--==========================
+        HEADER
+===========================-->
+
+<header class="header">
+
+    <div class="header-top">
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            📘
+
+            <span id="logoText">
+                Học Tập
+            </span>
+
+        </div>
+
+        <!-- Menu -->
+
+        <nav class="nav-links">
+            <a href="index.html" id="menu-home" class="active">
+                Trang Chủ
+            </a>
+
+            <a href="learning.html" id="menu-learning">
+                Trung Tâm Học Tập
+            </a>
+
+            <a href="signlanguage.html" id="menu-sign">
+                Phòng luyện phát âm
+            </a>
+
+            <a href="games.html" id="menu-games">
+                Trò Chơi
+            </a>
+
+            <a href="progress.html" id="menu-progress">
+                Tiến Độ
+            </a>
+
+            <a href="resources.html" id="menu-resource">
+                Tài Nguyên
+            </a>
+
+        </nav>
+
+        <!-- Language -->
+
+        <div class="language-switch">
+
+            <button onclick="changeLanguage('vi')">
+                Việt
+            </button>
+
+            <button onclick="changeLanguage('en')">
+                Eng
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!--==========================
+        ACCOUNT
+===========================-->
+
+<div class="auth-bar">
+
+    <div id="accountArea">
+
+        <a href="login.html"
+           class="login-btn"
+           id="loginBtn">
+
+            Đăng nhập
+
+        </a>
+
+        <a href="register.html"
+           class="register-btn"
+           id="registerBtn">
+
+            Đăng ký
+
+        </a>
+
+    </div>
+
+</div>
+
+<!--==========================
+        HERO
+===========================-->
+
+<section class="hero">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <h1 id="title">
+
+            Chào Mừng Đến Với
+
+            <br>
+
+            Hành Trình Học Tập
+
+            <br>
+
+            Của Bạn
+
+        </h1>
+
+        <p id="description">
+
+            Một nền tảng học tập giúp bạn phát triển kỹ năng mỗi ngày.
+
+        </p>
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <a href="learning.html"
+               class="blue"
+               id="exploreBtn">
+
+                Khám Phá Ngay
+
+            </a>
+
+            <a href="learning.html"
+               class="white"
+               id="journeyBtn">
+
+                Hành Trình Học Tập
+
+            </a>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="stats">
+
+            <div class="box">
+
+                <h2 id="lessonNumber">
+                    1000+
+                </h2>
+
+                <p id="lessonText">
+                    Bài Học
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <h2 id="studentNumber">
+                    50K+
+                </h2>
+
+                <p id="studentText">
+                    Người Học
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <h2 id="gameNumber">
+                    15+
+                </h2>
+
+                <p id="gameText">
+                    Trò Chơi
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <a href="learning.html" class="card study-card">
+
+            <div class="icon">
+
+                📖
+
+            </div>
+
+            <h3 id="card1">
+
+                Học Tập
+
+            </h3>
+
+        </a>
+
+        <a href="games.html" class="card game-card">
+
+            <div class="icon">
+
+                🎮
+
+            </div>
+
+            <h3 id="card2">
+
+                Chơi
+
+            </h3>
+
+        </a>
+
+        <a href="progress.html" class="card progress-card">
+
+            <div class="icon">
+
+                📈
+
+            </div>
+
+            <h3 id="card3">
+
+                Tiến Độ
+
+            </h3>
+
+        </a>
+
+        <a href="#" class="card reward-card">
+
+            <div class="icon">
+
+                ⭐
+
+            </div>
+
+            <h3 id="card4">
+
+                Phần Thưởng
+
+            </h3>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!--==========================
+        SCRIPT
+===========================-->
+
+<script type="module" src="script.js"></script>
+
+</body>
+
+</html>

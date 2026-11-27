@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trung Tâm Học Tập</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="learning.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-top">
+        <div class="logo">
+            📘
+            <span id="logoText">Học Tập</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html" id="menu-home">Trang Chủ</a>
+            <a href="learning.html" id="menu-learning" class="active">Trung Tâm Học Tập</a>
+            <a href="signlanguage.html" id="menu-sign">Phòng luyện phát âm</a>
+            <a href="games.html" id="menu-games">Trò Chơi</a>
+            <a href="progress.html" id="menu-progress">Tiến Độ</a>
+            <a href="resources.html" id="menu-resource">Tài Nguyên</a>
+        </nav>
+
+        <div class="language-switch">
+            <button type="button" onclick="changeLanguage('vi')">Việt</button>
+            <button type="button" onclick="changeLanguage('en')">Eng</button>
+        </div>
+    </div>
+</header>
+
+<main class="learning-page">
+
+    <h1 id="page-title">🎓 Trung Tâm Học Tập</h1>
+    <p id="page-desc">Xem hết video của từng bài để mở khóa nút Hoàn thành</p>
+
+    <section class="lesson-section">
+        <div class="lesson-grid">
+
+            <!-- BÀI 1 -->
+            <div class="lesson-card" data-card="1">
+                <div class="play" data-lesson="1">▶</div>
+                <h3 id="lesson1">🔤 Bài 1: Bảng chữ cái</h3>
+                <div class="lesson-info">
+                    <span id="lessonMeta1">Video bài giảng</span>
+                    <span class="lesson-tag" id="tag1">Bài 1</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress1"></div>
+                </div>
+                <button type="button" class="start-btn" data-lesson="1">Xem Video</button>
+            </div>
+
+            <!-- BÀI 2 -->
+            <div class="lesson-card" data-card="2">
+                <div class="play" data-lesson="2">▶</div>
+                <h3 id="lesson2">🎵 Bài 2: Dấu thanh</h3>
+                <div class="lesson-info">
+                    <span id="lessonMeta2">Video bài giảng</span>
+                    <span class="lesson-tag" id="tag2">Bài 2</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress2"></div>
+                </div>
+                <button type="button" class="start-btn" data-lesson="2">Xem Video</button>
+            </div>
+
+            <!-- BÀI 3 -->
+            <div class="lesson-card" data-card="3">
+                <div class="play" data-lesson="3">▶</div>
+                <h3 id="lesson3">✍️ Bài 3: Đánh vần cơ bản</h3>
+                <div class="lesson-info">
+                    <span id="lessonMeta3">Video bài giảng</span>
+                    <span class="lesson-tag" id="tag3">Bài 3</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress3"></div>
+                </div>
+                <button type="button" class="start-btn" data-lesson="3">Xem Video</button>
+            </div>
+
+            <!-- BÀI 4 -->
+            <div class="lesson-card" data-card="4">
+                <div class="play" data-lesson="4">▶</div>
+                <h3 id="lesson4">🧩 Bài 4: Âm ghép</h3>
+                <div class="lesson-info">
+                    <span id="lessonMeta4">Video bài giảng</span>
+                    <span class="lesson-tag" id="tag4">Bài 4</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress4"></div>
+                </div>
+                <button type="button" class="start-btn" data-lesson="4">Xem Video</button>
+            </div>
+
+            <!-- BÀI 5 -->
+            <div class="lesson-card" data-card="5">
+                <div class="play" data-lesson="5">▶</div>
+                <h3 id="lesson5">🌟 Bài 5: Vần nâng cao</h3>
+                <div class="lesson-info">
+                    <span id="lessonMeta5">Video bài giảng</span>
+                    <span class="lesson-tag" id="tag5">Bài 5</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress5"></div>
+                </div>
+                <button type="button" class="start-btn" data-lesson="5">Xem Video</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THỐNG KÊ (TỔNG BÀI HỌC = 5) -->
+    <section class="learning-stats">
+        <div class="stat-card">
+            <h2 id="totalLesson">5</h2>
+            <p id="totalLessonText">Tổng Bài Học</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="completedLesson">0</h2>
+            <p id="completedLessonText">Đã Hoàn Thành</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="learningProgress">0%</h2>
+            <p id="learningProgressText">Tiến Độ Học Tập</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="streak">🔥 0</h2>
+            <p id="streakText">Streak</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- POPUP VIDEO -->
+<div class="video-modal" id="videoModal">
+    <div class="video-content">
+        <button type="button" class="close-video" onclick="closeVideo()">&times;</button>
+
+        <h3 class="modal-lesson-title" id="modalLessonTitle">Bài học</h3>
+
+        <video id="lessonVideo" controls preload="metadata">
+            <source id="videoSource" src="" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
+
+        <div class="video-actions">
+            <p id="videoProgressText">Tiến độ video: 0%</p>
+
+            <button
+                type="button"
+                id="completeLessonBtn"
+                class="complete-video-btn"
+                onclick="finishCurrentLesson()"
+                disabled
+            >
+                🔒 Hoàn thành
+            </button>
+
+            <p id="completeHint" class="complete-hint">
+                Hãy xem hết video để mở nút Hoàn thành.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="learning.js"></script>
+<script type="module" src="streak.js"></script>
+
+</body>
+</html>
